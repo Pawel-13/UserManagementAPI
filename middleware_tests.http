@@ -1,0 +1,137 @@
+@baseUrl = http://localhost:5027
+@validToken = Bearer valid_test_token_12345
+@invalidToken = Bearer invalid
+
+### 1. HEALTH CHECK - Public endpoint (no token required)
+GET {{baseUrl}}/
+Accept: application/json
+
+### 2. GET USERS - With valid token (should succeed)
+GET {{baseUrl}}/users
+Authorization: {{validToken}}
+Accept: application/json
+
+### 3. GET USERS - Without token (should return 401)
+GET {{baseUrl}}/users
+Accept: application/json
+
+### 4. GET USERS - With invalid token (should return 401)
+GET {{baseUrl}}/users
+Authorization: {{invalidToken}}
+Accept: application/json
+
+### 5. GET USERS - With malformed auth header (should return 401)
+GET {{baseUrl}}/users
+Authorization: NotBearerToken
+Accept: application/json
+
+### 6. POST USER - With valid token and valid data (should succeed)
+POST {{baseUrl}}/users
+Authorization: {{validToken}}
+Content-Type: application/json
+
+{
+  "FirstName": "John",
+  "LastName": "Doe",
+  "Email": "john.doe@example.com"
+}
+
+### 7. POST USER - Without token (should return 401)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "FirstName": "Jane",
+  "LastName": "Smith",
+  "Email": "jane.smith@example.com"
+}
+
+### 8. POST USER - With invalid token (should return 401)
+POST {{baseUrl}}/users
+Authorization: {{invalidToken}}
+Content-Type: application/json
+
+{
+  "FirstName": "Bob",
+  "LastName": "Johnson",
+  "Email": "bob.johnson@example.com"
+}
+
+### 9. POST USER - With valid token but missing required field (should return 400)
+POST {{baseUrl}}/users
+Authorization: {{validToken}}
+Content-Type: application/json
+
+{
+  "FirstName": "Alice",
+  "LastName": "Brown"
+}
+
+### 10. POST USER - With valid token but invalid email (should return 400)
+POST {{baseUrl}}/users
+Authorization: {{validToken}}
+Content-Type: application/json
+
+{
+  "FirstName": "Charlie",
+  "LastName": "Wilson",
+  "Email": "not-an-email"
+}
+
+### 11. GET USER BY ID - Valid token, valid ID (should succeed)
+GET {{baseUrl}}/users/00000000-0000-0000-0000-000000000001
+Authorization: {{validToken}}
+Accept: application/json
+
+### 12. GET USER BY ID - Valid token, non-existent ID (should return 404)
+GET {{baseUrl}}/users/00000000-0000-0000-0000-000000000999
+Authorization: {{validToken}}
+Accept: application/json
+
+### 13. GET USER BY ID - No token (should return 401)
+GET {{baseUrl}}/users/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+### 14. PUT USER - Valid token, valid data (should succeed)
+PUT {{baseUrl}}/users/00000000-0000-0000-0000-000000000001
+Authorization: {{validToken}}
+Content-Type: application/json
+
+{
+  "FirstName": "Jonathan",
+  "LastName": "Doe",
+  "Email": "jonathan.doe@example.com"
+}
+
+### 15. PUT USER - No token (should return 401)
+PUT {{baseUrl}}/users/00000000-0000-0000-0000-000000000001
+Content-Type: application/json
+
+{
+  "FirstName": "Jonathan",
+  "LastName": "Doe",
+  "Email": "jonathan.doe@example.com"
+}
+
+### 16. DELETE USER - Valid token, valid ID (should succeed)
+DELETE {{baseUrl}}/users/00000000-0000-0000-0000-000000000001
+Authorization: {{validToken}}
+Accept: application/json
+
+### 17. DELETE USER - No token (should return 401)
+DELETE {{baseUrl}}/users/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+### 18. DELETE USER - Valid token, non-existent ID (should return 404)
+DELETE {{baseUrl}}/users/00000000-0000-0000-0000-000000000999
+Authorization: {{validToken}}
+Accept: application/json
+
+### 19. NOT FOUND - Valid token, non-existent route (should return 404)
+GET {{baseUrl}}/api/nonexistent
+Authorization: {{validToken}}
+Accept: application/json
+
+### 20. NOT FOUND - No token, non-existent route (should return 401 or 404 depending on order)
+GET {{baseUrl}}/api/nonexistent
+Accept: application/json

@@ -1,0 +1,51 @@
+Building...
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5027
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /Users/pawel/Desktop/CSharp/tt/UserManagementAPI
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Incoming Request: GET /
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Response: GET / - Status 200 (8ms)
+info: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Token validated for GET /users
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Incoming Request: GET /users
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Response: GET /users - Status 200 (5ms)
+warn: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Unauthorized request: Missing or invalid token for GET /users
+warn: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Unauthorized request: Missing or invalid token for GET /users
+warn: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Unauthorized request: Missing or invalid token for GET /users
+info: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Token validated for POST /users
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Incoming Request: POST /users
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Response: POST /users - Status 201 (6ms)
+warn: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Unauthorized request: Missing or invalid token for POST /users
+info: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Token validated for POST /users
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Incoming Request: POST /users
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Response: POST /users - Status 400 (1ms)
+info: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Token validated for GET /users/00000000-0000-0000-0000-000000000999
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Incoming Request: GET /users/00000000-0000-0000-0000-000000000999
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Response: GET /users/00000000-0000-0000-0000-000000000999 - Status 404 (0ms)
+info: UserManagementAPI.Middleware.TokenValidationMiddleware[0]
+      Token validated for GET /nonexistent
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Incoming Request: GET /nonexistent
+info: UserManagementAPI.Middleware.HttpLoggingMiddleware[0]
+      Response: GET /nonexistent - Status 404 (0ms)

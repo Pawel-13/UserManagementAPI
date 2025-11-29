@@ -1,0 +1,53 @@
+@Host = http://localhost:5027
+
+@id = e5930bd8-0f05-4b8e-9525-285ebc691a1e
+### Get service info
+GET {{Host}}/
+Accept: application/json
+
+### List users
+GET {{Host}}/users
+Accept: application/json
+
+### Create user
+POST {{Host}}/users
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Jason",
+  "email": "alice@example.com"
+}
+
+### Create another user
+POST {{Host}}/users
+Content-Type: application/json
+
+{
+  "firstName": "Bob",
+  "lastName": "Smith",
+  "email": "bob@example.com"
+}
+
+### Get user by id (replace {{id}} with actual GUID returned from create)
+GET {{Host}}/users/{{id}}
+Accept: application/json
+
+### Update user (replace {{id}})
+PUT {{Host}}/users/{{id}}
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "email": "alice.smith@example.com"
+}
+
+### Delete user (replace {{id}})
+DELETE {{Host}}/users/{{id}}
+
+### Curl examples
+# Create
+# curl -s -X POST http://localhost:5000/users -H "Content-Type: application/json" -d '{"firstName":"Alice","lastName":"Jones","email":"alice@example.com"}'
+# List
+# curl http://localhost:5000/users
